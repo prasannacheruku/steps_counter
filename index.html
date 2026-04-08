@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Step Counter</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="light-mode">
+
+  <header>
+    <h1>Step Counter</h1>
+    <p>Track your daily steps, calories burned, and distance walked.</p>
+    <button id="darkModeToggle" onclick="toggleDarkMode()">
+      <i class="fa-solid fa-moon"></i> Dark Mode
+    </button>
+  </header>
+
+  <main>
+
+    <!-- Daily Step Goal -->
+    <div class="card" id="goalCard">
+      <h2>Daily Step Goal</h2>
+      <label for="goalInput">Goal:</label>
+      <div class="goal-row">
+        <input type="number" id="goalInput" value="10000" min="1"/>
+        <button class="btn-primary" onclick="setGoal()">Set Goal</button>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <p id="progressText">0 / 10000 Steps</p>
+    </div>
+
+    <!-- Today's Stats -->
+    <div class="card" id="statsCard">
+      <h2>Today's Stats</h2>
+      <p><i class="fa-solid fa-fire" style="color:#e74c3c;"></i> Calories Burned: <span id="calories">0.00</span></p>
+      <p><i class="fa-solid fa-person-walking" style="color:#3498db;"></i> Distance Walked: <span id="distance">0.00</span> km</p>
+      <p><i class="fa-regular fa-clock" style="color:#9b59b6;"></i> Time Active: <span id="timeActive">0.00</span> minutes</p>
+    </div>
+
+    <!-- Step Counter -->
+    <div class="card" id="counterCard">
+      <h2>Step Counter</h2>
+      <button class="btn-green" id="startStopBtn" onclick="toggleCounter()">
+        <i class="fa-solid fa-play"></i> Start
+      </button>
+      <p id="stepCount">Steps: 0</p>
+    </div>
+
+    <!-- User Profile -->
+    <div class="card" id="profileCard">
+      <h2>User Profile</h2>
+      <label for="nameInput">Name:</label>
+      <input type="text" id="nameInput" list="nameSuggestions" autocomplete="off"/>
+      <datalist id="nameSuggestions"></datalist>
+
+      <label for="weightInput">Weight (kg):</label>
+      <input type="number" id="weightInput" min="1"/>
+
+      <button class="btn-primary" onclick="updateProfile()">Update Profile</button>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Step Counter App. All rights reserved.</p>
+    <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
